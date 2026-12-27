@@ -34,6 +34,6 @@ Both files are original minimal fonts. Pest uses them directly. To regenerate th
 
 # CI
 
-[tests.yml](../../.github/workflows/tests.yml) runs PHP 8.4, 8.5 and 8.6 on Ubuntu 24.04. Every job checks the PHP series, libfontconfig development files and fixtures, builds ext-fontconfig from 0.12.x and verifies the loaded module before Composer. All three scenarios must run.
+[tests.yml](../../.github/workflows/tests.yml) runs three jobs: Sequoia, Noble Arm64 and Noble x86. Each runs PHP 8.4, 8.5 and 8.6, NTS and ZTS, through `.github/scripts/cells.sh` on macOS and `.github/scripts/linux-cells.sh` in an `ubuntu:noble` container. Sequoia runs on the runner the variable `RUNNER_MACOS_15` names. Pull requests, and every run while the variable is unset, use GitHub's own. ext-fontconfig comes from php-io-extensions/tap on macOS and from the php-io-extensions apt repository on Noble, where Fontconfig has to be 2.15.0 or later. All three scenarios must run: a skipped test fails its PHP. Every PHP runs even after one fails.
 
-Each main push checks the latest default-branch push of the same workflow at that exact SHA. A verified success skips the remaining steps. Any uncertainty triggers fresh tests. Pull requests and manual dispatches run the suite. Superseded runs cancel by event and ref. Tags do not trigger this workflow.
+A push to main reuses the latest default-branch push result only when that run succeeded at the exact commit. Pull requests and manual dispatches always run fresh tests. Superseded runs are cancelled by event and ref. Tags do not trigger this workflow.

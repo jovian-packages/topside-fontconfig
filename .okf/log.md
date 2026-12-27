@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-26
+
+* **Version**: 0.12.1 in composer.json.
+* **CI**: three jobs, Sequoia, Noble Arm64 and Noble x86, each with all six PHPs. ext-fontconfig comes from brew and apt and is no longer built from its branch. The suite passed on all six PHPs on a Mac; the Noble jobs have not run yet. [testing](runbooks/testing.md)
+
 ## 2026-12-21
 
 * **0.12.0** uses the [font finder](architecture/catalog.md) and published Topside packages. CI verifies the native extension on three PHP series. The [suite](runbooks/testing.md) uses a private collection and variable font, and checks the finder actually used at boot. Local PHP 8.4.29, 8.5.14 and 8.6.1 each passed all three tests with 39 assertions.
